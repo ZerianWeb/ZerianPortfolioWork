@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="dark" />
+<title>Max_X2EZ — Ready to Work</title>
+<meta name="description" content="Max_X2EZ is looking for an entry-level position. Fast learner, reliable, comfortable multitasking, and codes for fun on the side." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Space+Mono:wght@400;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet" />
+
+<style>
+  /* ============ TOKENS ============ */
+  :root{
+    --plum-950: #150c26;
+    --plum-900: #1c1032;
+    --plum-800: #251640;
+    --plum-700: #2f1d4f;
+    --line: #40295f;
+
+    --pink: #ff4f93;
+    --pink-soft: #ffa9cd;
+    --amber: #ffb648;
+    --amber-soft: #ffdca3;
+    --mint: #7be9c8;
+
+    --cream: #f7edd9;
+    --muted: #c3b3dd;
+
+    --radius-lg: 22px;
+    --radius-md: 14px;
+    --radius-sm: 9px;
+
+    --font-display: "Baloo 2", ui-rounded, "Segoe UI", sans-serif;
+    --font-mono: "Space Mono", ui-monospace, monospace;
+    --font-body: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+
+    --ease: cubic-bezier(.22,1,.36,1);
+  }
+
+  /* ============ RESET ============ */
+  *, *::before, *::after{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin: 0;
+    background: var(--plum-950);
+    color: var(--cream);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  img{ max-width: 100%; display: block; }
+  ul{ margin: 0; padding: 0; list-style: none; }
+  h1, h2, h3, h4{ font-family: var(--font-display); margin: 0; color: var(--cream); }
+  p{ margin: 0; }
+  a{ color: inherit; }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    *, *::before, *::after{
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  :focus-visible{
+    outline: 3px solid var(--mint);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* ============ SKIP LINK ============ */
+  .skip-link{
+    position: absolute;
+    left: -999px;
+    top: auto;
+    background: var(--mint);
+    color: var(--plum-950);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    padding: 12px 20px;
+    border-radius: 8px;
+    z-index: 200;
+  }
+  .skip-link:focus{
+    left: 16px;
+    top: 16px;
+  }
+
+  /* ============ ATMOSPHERE (decorative) ============ */
+  .atmosphere{
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .blob{
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.35;
+  }
+  .blob--pink{ width: 480px; height: 480px; top: -160px; left: -120px; background: var(--pink); }
+  .blob--amber{ width: 420px; height: 420px; bottom: 10%; right: -140px; background: var(--amber); opacity: .28;}
+  .blob--mint{ width: 320px; height: 320px; top: 45%; left: 60%; background: var(--mint); opacity: .16; }
+
+  .grain{
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+  }
+
+  .wrap{
+    max-width: 1000px;
+    margin: 0 auto;
+    padding-inline: clamp(20px, 5vw, 40px);
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ============ NAV ============ */
+  header.site-header{
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(21, 12, 38, 0.78);
+    backdrop-filter: blur(10px) saturate(140%);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 14px;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .logo{
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-mark{
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--pink), var(--amber));
+    display: grid;
+    place-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--plum-950);
+    font-weight: 700;
+    transform: rotate(-6deg);
+    flex-shrink: 0;
+  }
+  .logo-text{ background: linear-gradient(90deg, var(--pink-soft), var(--amber-soft)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  nav ul{
+    display: flex;
+    gap: clamp(12px, 2.5vw, 26px);
+    flex-wrap: wrap;
+  }
+  nav a{
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    text-decoration: none;
+    color: var(--muted);
+    padding: 6px 4px;
+    border-bottom: 2px solid transparent;
+    transition: color .2s var(--ease), border-color .2s var(--ease);
+  }
+  nav a:hover, nav a:focus-visible{
+    color: var(--amber-soft);
+    border-color: var(--amber);
+  }
+
+  /* ============ HERO ============ */
+  .hero{
+    padding-block: clamp(56px, 10vw, 100px) clamp(48px, 8vw, 76px);
+    position: relative;
+  }
+  .hero-card{
+    position: relative;
+    border-radius: var(--radius-lg);
+    padding: clamp(28px, 6vw, 56px);
+    background:
+      radial-gradient(600px circle at var(--mx, 50%) var(--my, 20%), rgba(255,79,147,0.14), transparent 60%),
+      linear-gradient(165deg, var(--plum-800), var(--plum-900));
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .hero-card::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(120deg, var(--pink), var(--amber), var(--mint), var(--pink));
+    background-size: 300% 300%;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0.55;
+    animation: shimmer 8s linear infinite;
+  }
+  @keyframes shimmer{
+    0%{ background-position: 0% 50%; }
+    100%{ background-position: 300% 50%; }
+  }
+
+  .status-chip{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--mint);
+    background: rgba(123, 233, 200, 0.1);
+    border: 1px solid rgba(123, 233, 200, 0.4);
+    border-radius: 999px;
+    padding: 7px 14px;
+    position: relative;
+    z-index: 2;
+  }
+  .status-chip::before{
+    content: "";
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--mint);
+    box-shadow: 0 0 10px var(--mint);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%, 100%{ opacity: 1; transform: scale(1); }
+    50%{ opacity: 0.5; transform: scale(0.75); }
+  }
+
+  .hero h1{
+    position: relative;
+    z-index: 2;
+    font-size: clamp(2.4rem, 8vw, 4.2rem);
+    line-height: 1;
+    margin-top: 20px;
+    font-weight: 800;
+    background: linear-gradient(100deg, var(--cream) 30%, var(--amber-soft) 60%, var(--pink-soft));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero .role{
+    position: relative;
+    z-index: 2;
+    font-family: var(--font-mono);
+    color: var(--muted);
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+    margin-top: 10px;
+  }
+  .hero .role strong{ color: var(--pink-soft); font-weight: 700; }
+
+  .hero p.pitch{
+    position: relative;
+    z-index: 2;
+    max-width: 58ch;
+    margin-top: 22px;
+    font-size: 1.08rem;
+    color: var(--cream);
+  }
+
+  .hero-ctas{
+    position: relative;
+    z-index: 2;
+    display: flex;
+    gap: 14px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+  }
+
+  .btn{
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+    padding: 13px 24px;
+    border-radius: 12px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform .18s var(--ease), box-shadow .18s var(--ease), background .18s var(--ease);
+  }
+  .btn-primary{
+    background: linear-gradient(120deg, var(--pink), var(--amber));
+    color: var(--plum-950);
+    box-shadow: 0 10px 30px -12px rgba(255, 79, 147, 0.55);
+  }
+  .btn-primary:hover, .btn-primary:focus-visible{
+    transform: translateY(-3px);
+    box-shadow: 0 14px 34px -10px rgba(255, 79, 147, 0.7);
+  }
+  .btn-ghost{
+    background: transparent;
+    border-color: var(--line);
+    color: var(--cream);
+  }
+  .btn-ghost:hover, .btn-ghost:focus-visible{
+    border-color: var(--mint);
+    color: var(--mint);
+    transform: translateY(-3px);
+  }
+
+  /* ============ SECTION SHELL ============ */
+  main section{
+    padding-block: clamp(56px, 9vw, 92px);
+    position: relative;
+    z-index: 2;
+  }
+  .eyebrow{
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pink-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::after{
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(90deg, var(--line), transparent);
+  }
+  .section-title{
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    margin-top: 12px;
+  }
+  .section-lede{
+    color: var(--muted);
+    max-width: 60ch;
+    margin-top: 12px;
+    font-size: 1rem;
+  }
+
+  /* ============ SKILLS ============ */
+  .skills-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 40px;
+  }
+  @media (max-width: 700px){ .skills-grid{ grid-template-columns: 1fr; gap: 32px; } }
+
+  .skill-cat h3{
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mint);
+    margin-bottom: 18px;
+  }
+  .sticker-row{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .sticker{
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: 2px solid var(--line);
+    background: var(--plum-800);
+    color: var(--cream);
+    transform: rotate(var(--r, -2deg));
+    transition: transform .2s var(--ease), border-color .2s var(--ease), box-shadow .2s var(--ease);
+    cursor: default;
+    box-shadow: 3px 4px 0 rgba(0,0,0,0.25);
+  }
+  .sticker:nth-child(2n){ --r: 2deg; }
+  .sticker:nth-child(3n){ --r: -1.5deg; }
+  .sticker:hover, .sticker:focus-visible{
+    transform: rotate(0deg) translateY(-3px);
+    border-color: var(--amber);
+    box-shadow: 5px 6px 0 rgba(255, 182, 72, 0.25);
+  }
+  .sticker.lvl-strong{ border-color: var(--pink); color: var(--pink-soft); }
+  .sticker.lvl-good{ border-color: var(--amber); color: var(--amber-soft); }
+
+  .legend{
+    margin-top: 22px;
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .legend span::before{
+    content: "";
+    display: inline-block;
+    width: 10px; height: 10px;
+    border-radius: 3px;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .legend .l1::before{ background: var(--pink); }
+  .legend .l2::before{ background: var(--amber); }
+  .legend .l3::before{ background: var(--line); }
+
+  .callout{
+    margin-top: 36px;
+    padding: 22px 24px;
+    border-radius: var(--radius-md);
+    background: var(--plum-800);
+    border: 1px solid var(--line);
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .callout .glyph{
+    font-family: var(--font-mono);
+    font-size: 1.3rem;
+    color: var(--amber);
+    line-height: 1;
+  }
+  .callout h4{ font-size: 1rem; font-family: var(--font-mono); margin-bottom: 6px; }
+  .callout p{ color: var(--muted); font-size: 0.95rem; }
+
+  /* ============ LEARNING ============ */
+  .powerup-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+    margin-top: 36px;
+  }
+  .powerup{
+    position: relative;
+    border-radius: var(--radius-md);
+    padding: 20px;
+    background: linear-gradient(160deg, var(--plum-700), var(--plum-800));
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .powerup::before{
+    content: "LEVELING UP";
+    position: absolute;
+    top: 12px; right: -30px;
+    background: var(--pink);
+    color: var(--plum-950);
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 3px 34px;
+    transform: rotate(32deg);
+  }
+  .powerup h3{
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    color: var(--amber-soft);
+  }
+  .powerup p{
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+
+  /* ============ LOOKING FOR ============ */
+  .looking-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 18px;
+    margin-top: 36px;
+  }
+  .looking-card{
+    border-radius: var(--radius-md);
+    padding: 24px;
+    background: var(--cream);
+    color: #241a10;
+    box-shadow: 0 16px 32px -18px rgba(0,0,0,0.6);
+    transform: rotate(var(--tilt, 0deg));
+  }
+  .looking-card:nth-child(1){ --tilt: -1deg; }
+  .looking-card:nth-child(2){ --tilt: 0.8deg; }
+  .looking-card:nth-child(3){ --tilt: -0.6deg; }
+  .looking-tag{
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #a3391f;
+    background: rgba(163, 57, 31, 0.1);
+    border: 1px solid rgba(163, 57, 31, 0.3);
+    border-radius: 999px;
+    padding: 3px 11px;
+    display: inline-block;
+  }
+  .looking-card h3{
+    color: #241a10;
+    font-size: 1.08rem;
+    margin-top: 10px;
+  }
+  .looking-card p{
+    margin-top: 8px;
+    font-size: 0.92rem;
+    color: #4a3826;
+  }
+
+  /* ============ FAQ ============ */
+  .faq-list{
+    margin-top: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  details.faq{
+    border-radius: var(--radius-md);
+    background: var(--plum-800);
+    border: 1px solid var(--line);
+    overflow: hidden;
+    transition: border-color .2s var(--ease);
+  }
+  details.faq[open]{ border-color: var(--pink); }
+  details.faq summary{
+    list-style: none;
+    cursor: pointer;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+  details.faq summary::-webkit-details-marker{ display: none; }
+  details.faq summary .chev{
+    color: var(--amber);
+    transition: transform .25s var(--ease);
+    flex-shrink: 0;
+    font-size: 0.8rem;
+  }
+  details.faq[open] summary .chev{ transform: rotate(90deg); color: var(--pink); }
+  details.faq summary:hover{ color: var(--amber-soft); }
+  .faq-body{
+    padding: 0 20px 20px 48px;
+    color: var(--muted);
+    font-size: 0.95rem;
+    max-width: 62ch;
+  }
+
+  /* ============ GLOSSARY ============ */
+  .codex-search{
+    margin-top: 32px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--plum-900);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 16px;
+  }
+  .codex-search label{
+    font-family: var(--font-mono);
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .codex-search input{
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--cream);
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    width: 100%;
+  }
+  .codex-search input::placeholder{ color: var(--muted); opacity: 0.7; }
+
+  .codex-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+  }
+  .codex-entry{
+    border-radius: var(--radius-sm);
+    padding: 16px 18px;
+    background: var(--plum-800);
+    border: 1px solid var(--line);
+  }
+  .codex-entry dt{
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--amber-soft);
+    font-size: 0.92rem;
+  }
+  .codex-entry dd{
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 0.87rem;
+  }
+  .codex-empty{
+    display: none;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    margin-top: 24px;
+  }
+
+  /* ============ CONTACT ============ */
+  .contact-card{
+    margin-top: 36px;
+    padding: clamp(28px, 5vw, 44px);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, var(--plum-800), var(--plum-700));
+    border: 1px solid var(--line);
+    text-align: center;
+  }
+  .contact-card h3{
+    font-size: clamp(1.4rem, 4vw, 1.9rem);
+    background: linear-gradient(100deg, var(--amber-soft), var(--pink-soft));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .contact-card p{
+    margin-top: 10px;
+    color: var(--muted);
+  }
+  .contact-actions{
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 26px;
+    flex-wrap: wrap;
+  }
+  .email-fallback{
+    margin-top: 18px;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+  }
+  .email-fallback a{
+    color: var(--mint);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* ============ FOOTER ============ */
+  footer.site-footer{
+    border-top: 1px solid var(--line);
+    padding-block: 34px 60px;
+    text-align: center;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ============ REVEAL ON SCROLL ============ */
+  .reveal{
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .7s var(--ease), transform .7s var(--ease);
+  }
+  .reveal.in-view{
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="atmosphere" aria-hidden="true">
+    <div class="blob blob--pink"></div>
+    <div class="blob blob--amber"></div>
+    <div class="blob blob--mint"></div>
+  </div>
+  <svg class="grain" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <filter id="noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"></feTurbulence>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#noise)"></rect>
+  </svg>
+
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a href="#main-content" class="logo" aria-label="Max_X2EZ — home">
+        <span class="logo-mark" aria-hidden="true">MX</span>
+        <span class="logo-text">Max_X2EZ</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#learning">Learning</a></li>
+          <li><a href="#looking-for">Looking For</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#glossary">Glossary</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="wrap">
+        <div class="hero-card" id="heroCard">
+          <span class="status-chip">Open to work now</span>
+          <h1 id="hero-heading">Hi, I'm Max.</h1>
+          <p class="role">a.k.a <strong>Max_X2EZ</strong> · fast learner · comfortable multitasking</p>
+          <p class="pitch">
+            I'm looking for an entry-level, minimum-wage job where I can show up on time,
+            pick things up quickly, and be part of a team that treats people with respect.
+            Coding is a hobby of mine on the side — it's not a requirement for the job,
+            just proof I know how to stick with something and learn it properly.
+          </p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="https://mail.google.com/mail/?view=cm&fs=1&to=zerianbm@gmail.com&su=Job%20Opportunity" target="_blank" rel="noopener noreferrer">
+              Get in touch <span aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn-ghost" href="#looking-for">What I'm looking for</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-heading">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="eyebrow">Skills</p>
+          <h2 class="section-title" id="skills-heading">What I bring to the table</h2>
+          <p class="section-lede">A quick rundown of what I'm comfortable working with — color shows how confident I am with each one.</p>
+        </div>
+
+        <div class="skills-grid reveal">
+          <div class="skill-cat">
+            <h3>Backend</h3>
+            <div class="sticker-row" role="list">
+              <span class="sticker lvl-strong" role="listitem">Python</span>
+              <span class="sticker lvl-strong" role="listitem">Node.js</span>
+              <span class="sticker lvl-good" role="listitem">Java</span>
+              <span class="sticker lvl-good" role="listitem">C#</span>
+              <span class="sticker lvl-good" role="listitem">Go</span>
+            </div>
+          </div>
+          <div class="skill-cat">
+            <h3>Frontend</h3>
+            <div class="sticker-row" role="list">
+              <span class="sticker lvl-strong" role="listitem">HTML</span>
+              <span class="sticker lvl-strong" role="listitem">CSS</span>
+              <span class="sticker lvl-strong" role="listitem">JavaScript</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="legend reveal">
+          <span class="l1">Confident</span>
+          <span class="l2">Comfortable</span>
+        </div>
+
+        <div class="callout reveal">
+          <span class="glyph" aria-hidden="true">⟲</span>
+          <div>
+            <h4>Multitasking</h4>
+            <p>I'm used to juggling more than one task at once — switching between projects, handling interruptions, and keeping a checklist moving without dropping anything.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="learning" aria-labelledby="learning-heading">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="eyebrow">Currently learning</p>
+          <h2 class="section-title" id="learning-heading">Leveling up</h2>
+          <p class="section-lede">Tools I'm actively picking up right now, outside of what I already use day to day.</p>
+        </div>
+
+        <div class="powerup-grid reveal">
+          <div class="powerup">
+            <h3>SQL</h3>
+            <p>Querying and organizing data stored in databases.</p>
+          </div>
+          <div class="powerup">
+            <h3>JSON</h3>
+            <p>Reading and writing structured data formats.</p>
+          </div>
+          <div class="powerup">
+            <h3>YAML</h3>
+            <p>Writing clean, readable configuration files.</p>
+          </div>
+          <div class="powerup">
+            <h3>Dockerfiles</h3>
+            <p>Packaging apps so they run the same way everywhere.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="looking-for" aria-labelledby="looking-heading">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="eyebrow">Job search</p>
+          <h2 class="section-title" id="looking-heading">What I'm looking for</h2>
+          <p class="section-lede">The kind of role and workplace that would be a good fit for me.</p>
+        </div>
+
+        <div class="looking-grid reveal">
+          <article class="looking-card">
+            <span class="looking-tag">Role</span>
+            <h3>Entry-level / minimum wage</h3>
+            <p>Open to retail, food service, warehouse, customer support, or any general entry-level role. I don't need a coding job to be happy — just steady, honest work.</p>
+          </article>
+          <article class="looking-card">
+            <span class="looking-tag">Environment</span>
+            <h3>Non-toxic &amp; respectful</h3>
+            <p>Looking for a team that communicates fairly, doesn't tolerate harassment or favoritism, and is patient with new hires.</p>
+          </article>
+          <article class="looking-card">
+            <span class="looking-tag">Work style</span>
+            <h3>Reliable &amp; fast learner</h3>
+            <p>I show up, follow instructions closely, and pick up new processes quickly. Comfortable handling more than one task during a shift.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-heading">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="eyebrow">Q&amp;A</p>
+          <h2 class="section-title" id="faq-heading">Frequently asked questions</h2>
+          <p class="section-lede">Answers to things a hiring manager might want to know before reaching out.</p>
+        </div>
+
+        <div class="faq-list reveal">
+          <details class="faq">
+            <summary><span class="chev" aria-hidden="true">▸</span>You know how to code — why are you applying for minimum wage jobs?</summary>
+            <div class="faq-body">Coding is something I taught myself and enjoy, but it's not the only thing I'm capable of or interested in. I'm looking for stable, entry-level work right now, and I bring the same focus and reliability to that as I do to any project I build.</div>
+          </details>
+          <details class="faq">
+            <summary><span class="chev" aria-hidden="true">▸</span>Do you have prior job experience?</summary>
+            <div class="faq-body">I'm early in my work history, but I learn quickly and take direction well. I'm comfortable being trained from the ground up and am happy to demonstrate that in an interview.</div>
+          </details>
+          <details class="faq">
+            <summary><span class="chev" aria-hidden="true">▸</span>What hours are you available?</summary>
+            <div class="faq-body">My availability is flexible — reach out and I'll work with you to find a schedule that fits the role.</div>
+          </details>
+          <details class="faq">
+            <summary><span class="chev" aria-hidden="true">▸</span>Can you actually multitask, or is that just a buzzword?</summary>
+            <div class="faq-body">I mean it literally — I'm used to switching between tasks, handling interruptions, and keeping track of more than one thing at a time without losing focus on any of them.</div>
+          </details>
+          <details class="faq">
+            <summary><span class="chev" aria-hidden="true">▸</span>What kind of workplace are you hoping to join?</summary>
+            <div class="faq-body">One that's respectful and drama-free. I work best on teams where people communicate honestly and treat each other fairly — that matters more to me than the specific job title.</div>
+          </details>
+          <details class="faq">
+            <summary><span class="chev" aria-hidden="true">▸</span>How can I contact you?</summary>
+            <div class="faq-body">Tap "Get in touch" anywhere on this page — it opens a pre-filled email to me in Gmail. You can also email me directly at zerianbm@gmail.com.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="glossary" aria-labelledby="glossary-heading">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="eyebrow">Glossary</p>
+          <h2 class="section-title" id="glossary-heading">Plain-English cheat sheet</h2>
+          <p class="section-lede">No coding background needed — here's what the technical terms on this page actually mean.</p>
+        </div>
+
+        <div class="codex-search reveal">
+          <label for="codexSearch">Search:</label>
+          <input type="text" id="codexSearch" placeholder="Try 'Docker' or 'frontend'…" autocomplete="off" />
+        </div>
+
+        <dl class="codex-grid reveal" id="codexGrid">
+          <div class="codex-entry" data-term="python"><dt>Python</dt><dd>A programming language known for being readable and beginner-friendly, often used for automation and backend logic.</dd></div>
+          <div class="codex-entry" data-term="node.js nodejs javascript backend"><dt>Node.js</dt><dd>A way to run JavaScript outside a web browser, often used to build the "behind the scenes" part of websites and apps.</dd></div>
+          <div class="codex-entry" data-term="java"><dt>Java</dt><dd>A widely used programming language known for being reliable and used in large business systems.</dd></div>
+          <div class="codex-entry" data-term="c#"><dt>C#</dt><dd>A programming language created by Microsoft, commonly used for business software and games.</dd></div>
+          <div class="codex-entry" data-term="go golang"><dt>Go</dt><dd>A programming language built for speed and simplicity, often used for backend services.</dd></div>
+          <div class="codex-entry" data-term="html frontend"><dt>HTML</dt><dd>The basic building blocks of every webpage — the text, links, and structure you see.</dd></div>
+          <div class="codex-entry" data-term="css frontend styling"><dt>CSS</dt><dd>The styling layer of a webpage — colors, layout, fonts, and spacing.</dd></div>
+          <div class="codex-entry" data-term="javascript frontend"><dt>JavaScript</dt><dd>The language that makes webpages interactive — buttons that respond, menus that open, content that updates.</dd></div>
+          <div class="codex-entry" data-term="sql database"><dt>SQL</dt><dd>A language used to search through and organize information stored in databases.</dd></div>
+          <div class="codex-entry" data-term="json data format"><dt>JSON</dt><dd>A simple text format used to store and exchange data between programs.</dd></div>
+          <div class="codex-entry" data-term="yaml config"><dt>YAML</dt><dd>A plain-text format used for writing settings and configuration files in an easy-to-read way.</dd></div>
+          <div class="codex-entry" data-term="docker dockerfile container"><dt>Dockerfile</dt><dd>A set of instructions for packaging an app so it runs the same way on any computer.</dd></div>
+          <div class="codex-entry" data-term="backend server"><dt>Backend</dt><dd>The part of an app or website that runs behind the scenes — handling data, logic, and storage.</dd></div>
+          <div class="codex-entry" data-term="frontend interface"><dt>Frontend</dt><dd>The part of an app or website a person actually sees and clicks on.</dd></div>
+          <div class="codex-entry" data-term="full-stack fullstack"><dt>Full-Stack</dt><dd>Someone who can work on both the frontend (what users see) and backend (what runs behind the scenes).</dd></div>
+        </dl>
+        <p class="codex-empty" id="codexEmpty" role="status">No matching terms. Try a different search.</p>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-heading">
+      <div class="wrap">
+        <div class="contact-card reveal">
+          <p class="eyebrow" style="justify-content:center;">Let's talk</p>
+          <h3 id="contact-heading">Ready when you are.</h3>
+          <p>The fastest way to reach me is by email — the button below opens a pre-filled message in Gmail.</p>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="https://mail.google.com/mail/?view=cm&fs=1&to=zerianbm@gmail.com&su=Job%20Opportunity" target="_blank" rel="noopener noreferrer">
+              Email me on Gmail <span aria-hidden="true">→</span>
+            </a>
+          </div>
+          <p class="email-fallback">Or use your own mail app: <a href="mailto:zerianbm@gmail.com">zerianbm@gmail.com</a></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">Max_X2EZ · built with HTML, CSS &amp; a little JavaScript</div>
+  </footer>
+
+  <script>
+    // Hero spotlight follows cursor
+    const heroCard = document.getElementById('heroCard');
+    if (heroCard) {
+      heroCard.addEventListener('mousemove', (e) => {
+        const rect = heroCard.getBoundingClientRect();
+        const mx = ((e.clientX - rect.left) / rect.width) * 100;
+        const my = ((e.clientY - rect.top) / rect.height) * 100;
+        heroCard.style.setProperty('--mx', mx + '%');
+        heroCard.style.setProperty('--my', my + '%');
+      });
+    }
+
+    // Reveal on scroll
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // Glossary live search
+    const searchInput = document.getElementById('codexSearch');
+    const entries = document.querySelectorAll('.codex-entry');
+    const emptyMsg = document.getElementById('codexEmpty');
+
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+      entries.forEach(entry => {
+        const haystack = (entry.getAttribute('data-term') + ' ' + entry.querySelector('dt').textContent).toLowerCase();
+        const match = haystack.includes(q);
+        entry.style.display = match ? '' : 'none';
+        if (match) visibleCount++;
+      });
+      emptyMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+    });
+  </script>
+
+</body>
+</html>
